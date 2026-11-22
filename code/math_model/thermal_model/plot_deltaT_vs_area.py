@@ -26,11 +26,11 @@ fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11, 9), sharex=True)
 
 # --- График 1: T_hot в закрытом и открытом состоянии ---
 for side, (ls, side_name) in SIDE_STYLE.items():
-    ax1.plot(S, to_C(tf.T_hot_epsilon(EPS_MIN, S, side)), ls, color="tab:blue", linewidth=2,
+    ax1.plot(S, tf.T_hot_epsilon(EPS_MIN, S, side), ls, color="tab:blue", linewidth=2,
              label=f"ε = {EPS_MIN:.2f} (закрыт), радиатор на стороне: {side_name}")
-    ax1.plot(S, to_C(tf.T_hot_epsilon(EPS_MAX, S, side)), ls, color="tab:orange", linewidth=2,
+    ax1.plot(S, tf.T_hot_epsilon(EPS_MAX, S, side), ls, color="tab:orange", linewidth=2,
              label=f"ε = {EPS_MAX:.2f} (открыт), радиатор на стороне: {side_name}")
-ax1.set_ylabel("T_hot, °C")
+ax1.set_ylabel("Температура, K")
 ax1.set_title("Горячий режим: температура в крайних состояниях радиатора")
 ax1.legend(fontsize=8)
 

@@ -94,7 +94,7 @@ ax2.set_ylabel("ε_eff")
 
 # 3. Поглощательность
 ax3.plot(x_mm, A_eff, linewidth=2, color="tab:red")
-ax3.set_title("Эффективная поглощательность A_eff")
+ax3.set_title("Эффективная степень поглощения A_eff")
 ax3.set_ylabel("A_eff")
 
 # 4. Связь A(ε), по которой работает тепловая модель
@@ -103,7 +103,7 @@ ax4.plot(eps_eff, A_eff, linewidth=3, color="tab:green",
 eps_line = np.array([min(eps_open, eps_closed), max(eps_open, eps_closed)])
 ax4.plot(eps_line, A_open + c_model * (eps_line - eps_open), "k--", linewidth=1,
          label="линейная модель в thermal_funcs.py")
-ax4.set_title("Поглощательность в зависимости от ε_eff")
+ax4.set_title("Степень поглощения в зависимости от ε_eff")
 ax4.set_xlabel("ε_eff")
 ax4.set_ylabel("A_eff")
 
