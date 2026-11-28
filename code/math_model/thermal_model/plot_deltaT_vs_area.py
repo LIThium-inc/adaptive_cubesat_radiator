@@ -27,9 +27,9 @@ fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11, 9), sharex=True)
 # --- График 1: T_hot в закрытом и открытом состоянии ---
 for side, (ls, side_name) in SIDE_STYLE.items():
     ax1.plot(S, tf.T_hot_epsilon(EPS_MIN, S, side), ls, color="tab:blue", linewidth=2,
-             label=f"ε = {EPS_MIN:.2f} (закрыт), радиатор на стороне: {side_name}")
+             label=f"ε = {EPS_MIN:.2f} (открыт), радиатор на стороне: {side_name}")
     ax1.plot(S, tf.T_hot_epsilon(EPS_MAX, S, side), ls, color="tab:orange", linewidth=2,
-             label=f"ε = {EPS_MAX:.2f} (открыт), радиатор на стороне: {side_name}")
+             label=f"ε = {EPS_MAX:.2f} (закрыт), радиатор на стороне: {side_name}")
 ax1.set_ylabel("Температура, K")
 ax1.set_title("Горячий режим: температура в крайних состояниях радиатора")
 ax1.legend(fontsize=8)
@@ -45,9 +45,9 @@ for side, (ls, side_name) in SIDE_STYLE.items():
 ax2.axhline(0, color="black", linewidth=0.8)
 ax2.set_xscale("log")
 ax2.set_xlabel("Площадь радиатора S_rad, м²")
-ax2.set_ylabel("ΔT = T(ε_закр) − T(ε_откр), К")
+ax2.set_ylabel("ΔT = T(ε_откр) − T(ε_закр), К")
 ax2.set_title("Разность температур между закрытым и открытым состоянием "
-              "(знак минус: открытый радиатор теплее)")
+              "(знак минус: закрытый радиатор теплее)")
 ax2.legend(fontsize=8)
 
 for ax in (ax1, ax2):

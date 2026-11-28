@@ -127,6 +127,6 @@ for ax in axes[0]:
                 rotation=90, va="top", ha="right", fontsize=7, color="gray")
 
 fig.suptitle(f"Потенциал адаптивного радиатора в зависимости от размаха ε_eff "
-             f"(T_max = {T_MAX_C:g} °C, ΔT = T(ε_закр) − T(ε_откр))")
+             f"(T_max = {T_MAX_C:g} °C, ΔT = T(ε_откр) − T(ε_закр))")
 plt.tight_layout(rect=(0, 0, 1, 0.97))
 plt.show()

@@ -56,8 +56,8 @@ c_model = (A_closed - A_open) / (eps_closed - eps_open)
 print(f"a = {a * 1000:g} мм, gridOffset = {gridOffset * 1000:g} мм, "
       f"доля отверстий f_open = {f_open:.3f}")
 print(f"Материал решётки: ε = {eps_g:.2f}, A = {A_g:.2f}")
-print(f"Радиатор открыт (Δx = 0):  ε_eff = {eps_open:.3f}, A_eff = {A_open:.3f}")
-print(f"Радиатор закрыт (Δx = a):  ε_eff = {eps_closed:.3f}, A_eff = {A_closed:.3f}")
+print(f"Радиатор закрыт (Δx = 0):  ε_eff = {eps_open:.3f}, A_eff = {A_open:.3f}")
+print(f"Радиатор открыт (Δx = a):  ε_eff = {eps_closed:.3f}, A_eff = {A_closed:.3f}")
 print(f"Размах ε_eff = {abs(eps_open - eps_closed):.3f}, "
       f"наклон A(ε) = {c_model:.3f}")
 
@@ -114,9 +114,9 @@ for ax, y_open, y_closed, x_open, x_closed, off_open, off_closed in (
         (ax4, A_open, A_closed, eps_open, eps_closed, (8, 6), (8, 6))):
     ax.scatter([x_open], [y_open], color="black", zorder=5)
     ax.scatter([x_closed], [y_closed], color="black", zorder=5)
-    ax.annotate("открыт", (x_open, y_open), textcoords="offset points",
+    ax.annotate("закрыт", (x_open, y_open), textcoords="offset points",
                 xytext=off_open, fontsize=9)
-    ax.annotate("закрыт", (x_closed, y_closed), textcoords="offset points",
+    ax.annotate("открыт", (x_closed, y_closed), textcoords="offset points",
                 xytext=off_closed, fontsize=9)
 
 # Запас по осям, чтобы подписи и легенда не накладывались на линии
